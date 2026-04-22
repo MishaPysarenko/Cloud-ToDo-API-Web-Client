@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud ToDo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card hero">
+      <div>
+        <h1>Cloud ToDo</h1>
+        <p>Простий веб-клієнт для задач з API key auth.</p>
+      </div>
+      <div class="grid">
+        <label>
+          API URL
+          <input id="apiUrl" placeholder="https://api.example.com" />
+        </label>
+        <label>
+          API Key
+          <input id="apiKey" placeholder="x-api-key" />
+        </label>
+        <button id="saveSettings">Зберегти</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Фільтри</h2>
+      <div class="row">
+        <select id="filterStatus">
+          <option value="">All statuses</option>
+          <option>NEW</option>
+          <option>IN_PROGRESS</option>
+          <option>DONE</option>
+        </select>
+        <select id="filterPriority">
+          <option value="">All priorities</option>
+          <option>LOW</option>
+          <option>MEDIUM</option>
+          <option>HIGH</option>
+        </select>
+        <button id="refreshTasks">Оновити</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Нова задача</h2>
+      <form id="createForm" class="stack">
+        <input id="title" placeholder="Назва" minlength="3" maxlength="120" required />
+        <textarea id="description" placeholder="Опис" maxlength="500"></textarea>
+        <div class="row">
+          <select id="status">
+            <option>NEW</option>
+            <option>IN_PROGRESS</option>
+            <option>DONE</option>
+          </select>
+          <select id="priority">
+            <option>LOW</option>
+            <option selected>MEDIUM</option>
+            <option>HIGH</option>
+          </select>
+          <input id="dueDate" type="date" />
+          <button type="submit">Створити</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row space">
+        <h2>Список задач</h2>
+        <span id="statusText"></span>
+      </div>
+      <div id="tasks"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

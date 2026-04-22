@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Cloud ToDo API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: OK
+  /api/tasks:
+    get:
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [NEW, IN_PROGRESS, DONE]
+        - in: query
+          name: priority
+          schema:
+            type: string
+            enum: [LOW, MEDIUM, HIGH]
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: offset
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+    post:
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '201':
+          description: Created
+  /api/tasks/{id}:
+    get:
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+    put:
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Updated
+    patch:
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Patched
+    delete:
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '204':
+          description: Deleted
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

@@ -1,0 +1,7 @@
+**/node_modules
+**/coverage
+**/.git
+**/.env
+**/.DS_Store
+backend/tests
+frontend/tests
